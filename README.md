@@ -25,7 +25,7 @@ unlocks the remaining lessons and keeps your progress across devices.
 
 There are good interactive sites for machine learning. TensorFlow Playground, Distill.pub, Seeing Theory, Poloclub's CNN and Transformer Explainers. All of them are solid work.
 
-They share one gap: they show you things, but they never check whether you learned anything. You drag a slider, think "neat", and move on. Nobody asks you to commit to a prediction, nobody makes you write the update rule, nobody tells you your intuition was wrong.
+They share one gap: they show you things but they never check whether you learned anything. You drag a slider, think "neat" and move on. Nobody asks you to commit to a prediction, nobody makes you write the update rule, nobody tells you your intuition was wrong.
 
 This course was built to close that gap. Every lesson does three things.
 
@@ -35,7 +35,7 @@ Before the animation runs, you pick an answer. Then the real result arrives. You
 
 ### Feel the need before the tool
 
-We do not say "statistical testing matters because...". First you build a model, get a number, and trust it. Then you re-split the data with a different random seed and watch the ranking flip in front of you. Only then do we introduce the tool.
+We do not say "statistical testing matters because...". First you build a model, get a number and trust it. Then you re-split the data with a different random seed and watch the ranking flip in front of you. Only then do we introduce the tool.
 
 ### Prove it by running it
 
@@ -48,7 +48,7 @@ for step in range(2000):
     b = b [ ? ] lr [ ? ] gb
 ```
 
-You fill the blanks, press RUN, and the code actually executes. Write minus and the loss falls from 2154 to 5.20. Write plus and you watch the model climb the hill and blow up, because you just wrote gradient ascent.
+You fill the blanks, press RUN and the code actually executes. Write minus and the loss falls from 2154 to 5.20. Write plus and you watch the model climb the hill and blow up, because you just wrote gradient ascent.
 
 Wrong answers are not rejected. They are executed so you can see what they do.
 
@@ -131,7 +131,7 @@ There are four step kinds:
 
 Any step can carry a question (`quiz`) or a working code exercise (`kodlab`).
 
-Every algorithm in `viz.js` was written from scratch: CART with Gini gain, random forest with bootstrap and feature subsampling, gradient boosting stumps, an MLP with backpropagation, logistic regression, linear SVM, soft decision trees, k-means, PCA with Jacobi eigendecomposition, a BPE tokenizer, skip-gram word2vec with negative sampling, and Elo ratings. No libraries. Every number in every lesson comes out of these engines.
+Every algorithm in `viz.js` was written from scratch: CART with Gini gain, random forest with bootstrap and feature subsampling, gradient boosting stumps, an MLP with backpropagation, logistic regression, linear SVM, soft decision trees, k-means, PCA with Jacobi eigendecomposition, a BPE tokenizer, skip-gram word2vec with negative sampling and Elo ratings. No libraries. Every number in every lesson comes out of these engines.
 
 ## Verification
 
@@ -143,11 +143,11 @@ Three stages.
 
 **Syntax.** All seven source files are parsed.
 
-**Numbers and structure.** 2,395 numeric claims are recomputed and compared against what the lessons say. Every quiz index is checked, every option is required to have an explanation, all 154 unlock conditions are proven reachable by sweeping the parameter space, and `derive`/`control` key collisions are caught. Every translated lesson has to match its Turkish original: same step count, same step kinds, same visualization, same slider ranges, same correct answer index.
+**Numbers and structure.** 2,395 numeric claims are recomputed and compared against what the lessons say. Every quiz index is checked, every option is required to have an explanation, all 154 unlock conditions are proven reachable by sweeping the parameter space and `derive`/`control` key collisions are caught. Every translated lesson has to match its Turkish original: same step count, same step kinds, same visualization, same slider ranges, same correct answer index.
 
 **Rendering and layout.** All 165 visualizations are drawn against a stub canvas. A separate sweep measures all 401 steps at real canvas dimensions, looking for overflowing and colliding text.
 
-This script has caught real bugs. Two key collisions that crashed lessons in the browser, a saturation metric computed on the wrong tensor, five lesson numbers left over from an earlier hyperparameter, and an untestable `Path2D` dependency.
+This script has caught real bugs. Two key collisions that crashed lessons in the browser, a saturation metric computed on the wrong tensor, five lesson numbers left over from an earlier hyperparameter and an untestable `Path2D` dependency.
 
 The rule is simple: a number does not appear in a lesson unless a test recomputes it.
 
@@ -156,12 +156,12 @@ The rule is simple: a number does not appear in a lesson unless a test recompute
 - [x] Translate all 123 lessons into English
 - [ ] Translate the model catalogue into English
 - [ ] Interactive Prompt Arena backed by a real model endpoint
-- [ ] Instructor mode with per student seeds, so answers cannot be copied
+- [ ] Instructor mode with per student seeds so answers cannot be copied
 - [ ] Embeddable widgets for lecture slides and LMS platforms
 
 ## Contributing
 
-The most valuable contribution is a new lesson. Write the object in `content.js`, add a visualization to `viz.js` if you need one, put your numeric claims in `denetim.js`, and run `./dogrula.sh`.
+The most valuable contribution is a new lesson. Write the object in `content.js`, add a visualization to `viz.js` if you need one, put your numeric claims in `denetim.js` and run `./dogrula.sh`.
 
 Pedagogy bugs are as welcome as code bugs. If a step confused you, that is a bug worth reporting.
 
